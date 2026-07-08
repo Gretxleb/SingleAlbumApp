@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Single Album App</string>
+    <string name="album_cover_description">Album cover</string>
+    <string name="artist_label">Artist</string>
+    <string name="genre_label">Genre</string>
+    <string name="year_label">Year</string>
+    <string name="tracks_label">Tracks</string>
+    <string name="play_button">Play</string>
+    <string name="pause_button">Pause</string>
+    <string name="loading">Loading album…</string>
+    <string name="error_loading">Failed to load album</string>
+    <string name="retry">Retry</string>
+</resources>
