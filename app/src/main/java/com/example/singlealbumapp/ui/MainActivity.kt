@@ -14,7 +14,6 @@ import com.example.singlealbumapp.R
 import com.example.singlealbumapp.databinding.ActivityMainBinding
 import com.example.singlealbumapp.model.Album
 import com.example.singlealbumapp.model.Track
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
@@ -24,7 +23,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var adapter: TrackAdapter
     private var mediaPlayer: MediaPlayer? = null
     private var currentTrackIndex: Int = -1
-    private var isPlaying: Boolean = false
+    private var playing: Boolean = false
     private val baseUrl = "https://raw.githubusercontent.com/netology-code/andad-homeworks/master/09_multimedia/data/"
     private val coverUrl = "https://raw.githubusercontent.com/netology-code/andad-homeworks/master/09_multimedia/data/cover.jpg"
 
@@ -88,15 +87,15 @@ class MainActivity : AppCompatActivity() {
     private fun onTrackClicked(track: Track) {
         val album = viewModel.getCurrentAlbum() ?: return
         val index = album.tracks.indexOfFirst { it.id == track.id }
-        if (index == -1) {
-            return
-        }
-        if (mediaPlayer?.isPlaying == true && currentTrackIndex == index) {
+        if (index == -1) return
+
+        if (playing && currentTrackIndex == index) {
             mediaPlayer?.pause()
-            isPlaying = false
+            playing = false
             adapter.setSelectedTrack(null)
             return
         }
+
         if (currentTrackIndex != index) {
             stopCurrentPlayback()
             currentTrackIndex = index
@@ -112,7 +111,7 @@ class MainActivity : AppCompatActivity() {
             setDataSource(baseUrl + track.file)
             setOnPreparedListener {
                 start()
-                isPlaying = true
+                playing = true
             }
             setOnCompletionListener {
                 val album = viewModel.getCurrentAlbum() ?: return@setOnCompletionListener
@@ -127,13 +126,11 @@ class MainActivity : AppCompatActivity() {
 
     private fun stopCurrentPlayback() {
         mediaPlayer?.apply {
-            if (isPlaying) {
-                stop()
-            }
+            if (playing) stop()
             release()
         }
         mediaPlayer = null
-        isPlaying = false
+        playing = false
     }
 
     override fun onDestroy() {
